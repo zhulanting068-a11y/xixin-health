@@ -1,0 +1,59 @@
+<view class="page flush">
+  <view class="hero mine-hero">
+    <view class="hero-deco deco-a"></view>
+    <view class="hero-deco deco-b"></view>
+    <view class="hero-inner mine-head">
+      <view class="avatar-lg">{{profile.name || '我'}}</view>
+      <view class="grow">
+        <view class="hero-title mine-name">{{profile.name || '未实名用户'}}</view>
+        <view class="hero-sub">档案编号 {{profile.id}}</view>
+      </view>
+      <text class="tag {{profile.idCard.length >= 18 ? 'light' : 'amber'}}">{{profile.idCard.length >= 18 ? '已实名' : '待实名'}}</text>
+    </view>
+  </view>
+
+  <view class="card mt">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">个人档案</view></view>
+    <view class="info-grid">
+      <view class="info-item"><text class="info-label">姓名</text><text class="info-val">{{profile.name}}</text></view>
+      <view class="info-item"><text class="info-label">性别</text><text class="info-val">{{profile.gender}}</text></view>
+      <view class="info-item full"><text class="info-label">身份证</text><text class="info-val">{{profile.idCard || '未填写'}}</text></view>
+      <view class="info-item"><text class="info-label">出生日期</text><text class="info-val">{{profile.birthDate}}</text></view>
+      <view class="info-item"><text class="info-label">手机号</text><text class="info-val">{{profile.phone || '未填写'}}</text></view>
+    </view>
+  </view>
+
+  <view wx:if="{{profile.idCard.length < 18}}" class="card">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">实名建档</view><view class="sec-extra">FR-02</view></view>
+    <input class="input" placeholder="真实姓名" value="{{name}}" bindinput="onName" />
+    <input class="input field-gap" placeholder="18 位身份证号" value="{{idCard}}" bindinput="onCard" />
+    <input class="input field-gap" placeholder="11 位手机号" value="{{phone}}" bindinput="onPhone" />
+    <button class="btn block" hover-class="btn-hover" bindtap="saveProfile" style="margin-top:24rpx">提交实名建档</button>
+  </view>
+
+  <view class="card">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">家庭成员</view><view class="sec-extra">FR-03</view></view>
+    <view wx:for="{{family}}" wx:key="id" class="family-row">
+      <view class="icon-box sm teal">◉</view>
+      <view class="grow">
+        <view><text class="family-name">{{item.name}}</text> <text class="tag green">已授权</text></view>
+        <view class="meta">{{item.gender}} · {{item.idCard}}</view>
+      </view>
+      <button class="btn gray sm" hover-class="btn-hover" bindtap="viewFamily" data-id="{{item.id}}">查看报告</button>
+    </view>
+    <view wx:if="{{family.length === 0}}" class="empty">暂无已授权家庭成员</view>
+  </view>
+
+  <view class="card menu-card">
+    <view class="cell" bindtap="goPay">
+      <view class="icon-box sm amber">¥</view>
+      <view class="grow cell-title">我的支付记录</view>
+      <view class="cell-arrow"></view>
+    </view>
+    <view class="cell" bindtap="logout">
+      <view class="icon-box sm rose">↩</view>
+      <view class="grow cell-title">退出登录</view>
+      <view class="cell-arrow"></view>
+    </view>
+  </view>
+</view>

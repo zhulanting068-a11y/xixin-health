@@ -1,0 +1,7 @@
+/* 报告列表 */
+.list-heading-mt { margin-top: 30rpx; }
+.report-card { padding: 24rpx 26rpx; }
+.report-name { font-size: 30rpx; font-weight: 700; color: #0f172a; }
+.report-conclusion { margin-top: 20rpx; padding: 16rpx 20rpx; border-radius: 14rpx;
+  background: #f0fdfa; color: #0f766e; font-size: 25rpx; line-height: 1.6; }
+.report-foot { margin-top: 18rpx; padding-top: 16rpx; border-top: 1rpx solid #eef2f6; }

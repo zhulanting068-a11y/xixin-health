@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>东软体检报告管理系统 · 医生端</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+  <div class="login-box">
+    <h2>东软体检报告管理系统</h2>
+    <div class="hint">熙心健康体检中心 · 医生</div>
+    <div class="field"><label>工号</label><input id="username" placeholder="如 doctor1 / chief1 / nurse" value="chief1"></div>
+    <div class="field"><label>密码</label><input id="password" type="password" value="123" onkeydown="if(event.key==='Enter')login()"></div>
+    <button class="btn" style="width:100%;padding:11px" onclick="login()">登录工作台</button>
+    <div class="muted" style="margin-top:16px">演示账号（密码均为 123）：</div>
+    <div class="row" style="margin-top:6px">
+      <button class="btn gray sm" onclick="fill('nurse')">nurse 登记护士</button>
+      <button class="btn gray sm" onclick="fill('doctor1')">doctor1 内科</button>
+      <button class="btn gray sm" onclick="fill('doctor3')">doctor3 检验科</button>
+      <button class="btn gray sm" onclick="fill('chief1')">chief1 总检</button>
+    </div>
+    <p class="muted" style="margin-top:16px"><a href="/index.html">患者端</a> · <a href="/admin.html">系统管理（同一系统 · zzj/123）</a></p>
+  </div>
+</div>
+
+<div id="mainView" class="admin-shell" style="display:none">
+  <aside class="sidebar">
+    <div class="logo"><b>东软体检报告管理系统</b><span>熙心健康体检中心 · 医生</span></div>
+    <nav id="menu"></nav>
+    <div class="foot">JDK 17 + Spring Boot 3.2.10<br>统一响应码 / 全流程留痕</div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h2 id="pageTitle"></h2>
+      <div class="row"><span class="tag" id="roleTag"></span><span class="muted" id="userInfo"></span>
+        <button class="btn gray sm" onclick="logout()">退出</button></div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+<script src="/js/api.js"></script>
+<script src="/js/doctor.js"></script>
+</body>
+</html>

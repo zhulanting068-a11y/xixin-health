@@ -1,0 +1,51 @@
+<view wx:if="{{pkg}}" class="page flush has-footer">
+  <view class="hero detail-hero">
+    <view class="hero-deco deco-a"></view>
+    <view class="hero-deco deco-c"></view>
+    <view class="hero-inner">
+      <view class="hero-pill detail-pill">套餐详情</view>
+      <view class="hero-title">{{pkg.name}}</view>
+      <view class="hero-sub">适用 {{pkg.genderLimit}} · {{pkg.type}} · 含 {{pkg.items.length}} 项检查</view>
+      <view class="detail-price">¥{{pkg.price}}</view>
+    </view>
+  </view>
+
+  <view class="card mt">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">包含项目</view><view class="sec-extra">{{pkg.items.length}} 项</view></view>
+    <view class="chip-row">
+      <text wx:for="{{pkg.items}}" wx:key="id" class="chip">{{item.name}}</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">可选加项</view><view class="sec-extra">BR-04 互斥校验</view></view>
+    <checkbox-group bindchange="onExtras">
+      <label wx:for="{{pkg.extraItems}}" wx:key="id" class="extra-row">
+        <checkbox value="{{item.id}}" color="#0d9488" />
+        <view class="grow extra-name">{{item.name}}</view>
+        <text class="extra-price">¥{{item.price}}</text>
+      </label>
+    </checkbox-group>
+  </view>
+
+  <view class="card">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">选择体检日期</view><view class="sec-extra">未来 14 天</view></view>
+    <scroll-view scroll-x class="date-scroll">
+      <view wx:for="{{days}}" wx:key="date" bindtap="pickDate" data-date="{{item.date}}"
+        class="date-pill {{selectedDate === item.date ? 'on' : ''}}">{{item.short}}</view>
+    </scroll-view>
+    <view class="sec slot-sec"><view class="sec-bar"></view><view class="sec-title">选择时段</view><view class="sec-extra">每时段 5 人 · BR-01</view></view>
+    <view class="slot-grid">
+      <view wx:for="{{slots}}" wx:key="time" bindtap="pickTime" data-time="{{item.time}}"
+        class="slot {{selectedTime === item.time && item.available ? 'on' : ''}} {{item.available ? '' : 'off'}}">
+        <view class="slot-time">{{item.time}}</view>
+        <view class="meta">余 {{item.remain}}/{{item.capacity}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-bar">
+    <view class="col"><text class="meta">合计</text><text class="price">¥{{total}}</text></view>
+    <button class="btn" hover-class="btn-hover" bindtap="submit">确认提交预约</button>
+  </view>
+</view>

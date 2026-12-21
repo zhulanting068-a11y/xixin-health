@@ -1,0 +1,23 @@
+# Maven 构建产物
+target/
+*.class
+
+# 前端构建产物与依赖
+node_modules/
+dist/
+
+# 工作区内部数据
+.workbuddy/
+
+# 交付压缩包（体积较大，保留在本地磁盘即可）
+*.zip
+
+# IDE 与系统临时文件
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# 微信开发者工具本机私有配置（不随代码上传）
+project.private.config.json

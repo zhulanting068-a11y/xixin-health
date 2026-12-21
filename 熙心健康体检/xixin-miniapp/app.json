@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/packages/packages",
+    "pages/packageDetail/packageDetail",
+    "pages/appointments/appointments",
+    "pages/payment/payment",
+    "pages/reports/reports",
+    "pages/reportDetail/reportDetail",
+    "pages/ai/ai",
+    "pages/mine/mine"
+  ],
+  "window": {
+    "navigationBarTitleText": "熙心健康体检",
+    "navigationBarBackgroundColor": "#0d9488",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f1f5f9"
+  },
+  "tabBar": {
+    "color": "#94a3b8",
+    "selectedColor": "#0d9488",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/packages/packages", "text": "套餐", "iconPath": "assets/tab/packages.png", "selectedIconPath": "assets/tab/packages-on.png" },
+      { "pagePath": "pages/appointments/appointments", "text": "预约", "iconPath": "assets/tab/appointments.png", "selectedIconPath": "assets/tab/appointments-on.png" },
+      { "pagePath": "pages/reports/reports", "text": "报告", "iconPath": "assets/tab/reports.png", "selectedIconPath": "assets/tab/reports-on.png" },
+      { "pagePath": "pages/ai/ai", "text": "AI助手", "iconPath": "assets/tab/ai.png", "selectedIconPath": "assets/tab/ai-on.png" },
+      { "pagePath": "pages/mine/mine", "text": "我的", "iconPath": "assets/tab/mine.png", "selectedIconPath": "assets/tab/mine-on.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

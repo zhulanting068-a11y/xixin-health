@@ -1,0 +1,53 @@
+<view class="page flush">
+  <view class="hero hero-sm">
+    <view class="hero-deco deco-a"></view>
+    <view class="hero-deco deco-b"></view>
+    <view class="hero-inner">
+      <view class="hero-title">我的预约</view>
+      <view class="hero-sub">体检行程与缴费状态一目了然</view>
+      <view class="hero-pill">共 {{list.length}} 条预约</view>
+    </view>
+  </view>
+
+  <view wx:if="{{rescheduleId}}" class="card mt">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">改约预约单 {{rescheduleId}}</view><view class="sec-extra">限一次</view></view>
+    <view class="field-label">新日期</view>
+    <picker mode="selector" range="{{dateLabels}}" value="{{dateIdx}}" bindchange="onDate">
+      <view class="picker">日期：{{dateLabels[dateIdx]}}<text class="cell-arrow"></text></view>
+    </picker>
+    <view class="field-label field-gap">新时段</view>
+    <picker mode="selector" range="{{timeLabels}}" value="{{timeIdx}}" bindchange="onTime">
+      <view class="picker">时段：{{timeLabels[timeIdx]}}<text class="cell-arrow"></text></view>
+    </picker>
+    <view class="row" style="margin-top:24rpx">
+      <button class="btn" hover-class="btn-hover" bindtap="confirmReschedule">确认改约</button>
+      <button class="btn gray" hover-class="btn-hover" bindtap="closeReschedule">关闭</button>
+    </view>
+  </view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card appt-card">
+    <view class="between">
+      <text class="appt-name">{{item.packageName}}</text>
+      <text class="tag {{item.status === '待体检' ? 'green' : 'gray'}}">{{item.status}}</text>
+    </view>
+    <view class="appt-meta">预约单 {{item.id}} · {{item.examDate}} {{item.timeSlot}}</view>
+    <view wx:if="{{item.status === '待体检'}}" class="pay-line">
+      <text class="meta">缴费状态</text>
+      <text class="tag {{item.payStatus === '已支付' ? 'green' : 'amber'}}">{{item.payStatus || '待支付'}}</text>
+    </view>
+    <view class="divider"></view>
+    <view class="between">
+      <text class="price">¥{{item.totalPrice}}</text>
+      <view wx:if="{{item.status === '待体检'}}" class="row appt-actions">
+        <button wx:if="{{item.payStatus !== '已支付'}}" class="btn sm" hover-class="btn-hover" bindtap="goPay" data-id="{{item.id}}">去支付</button>
+        <button class="btn gray sm" hover-class="btn-hover" bindtap="cancel" data-id="{{item.id}}">取消</button>
+        <button class="btn ghost sm" hover-class="btn-hover" bindtap="openReschedule" data-id="{{item.id}}">改约</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty">
+    <view class="empty-icon">▤</view>
+    暂无预约记录，去「套餐」挑一个吧
+  </view>
+</view>

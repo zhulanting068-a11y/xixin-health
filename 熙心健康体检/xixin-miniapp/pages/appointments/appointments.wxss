@@ -1,0 +1,10 @@
+/* 预约记录 */
+.appt-card { padding: 26rpx; }
+.appt-name { font-size: 31rpx; font-weight: 700; color: #0f172a; }
+.appt-meta { color: #64748b; font-size: 24rpx; margin-top: 10rpx; }
+.pay-line { display: flex; align-items: center; gap: 16rpx; margin-top: 16rpx; padding: 14rpx 18rpx;
+  background: #f8fafc; border-radius: 14rpx; }
+.pay-line .meta { flex: 1; }
+.appt-card .divider { margin: 20rpx 0 16rpx; }
+.appt-actions { gap: 12rpx; flex-wrap: nowrap; }
+.field-gap { margin-top: 20rpx; }

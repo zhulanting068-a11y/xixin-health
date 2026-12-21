@@ -1,0 +1,54 @@
+<view class="page flush">
+  <view class="hero login-hero">
+    <view class="hero-deco deco-a"></view>
+    <view class="hero-deco deco-b"></view>
+    <view class="hero-deco deco-c"></view>
+    <view class="hero-inner">
+      <view class="brand-mark">✚</view>
+      <view class="hero-title">熙心健康体检</view>
+      <view class="hero-sub">一端小程序 · 预约、报告、AI 导检</view>
+      <view class="hero-pill">✦ 智慧健康管理平台</view>
+    </view>
+  </view>
+
+  <view class="card mt">
+    <view class="sec">
+      <view class="sec-bar"></view>
+      <view class="sec-title">微信授权登录</view>
+      <view class="sec-extra">FR-01</view>
+    </view>
+    <view class="note">模拟 wx.login → code → openid → 查/建用户三步，请选择演示患者档案：</view>
+
+    <view class="step-row">
+      <view class="step"><view class="step-dot">1</view><text>wx.login</text></view>
+      <view class="step-line"></view>
+      <view class="step"><view class="step-dot">2</view><text>换取 openid</text></view>
+      <view class="step-line"></view>
+      <view class="step"><view class="step-dot">3</view><text>查/建用户</text></view>
+    </view>
+
+    <view class="field-label">选择演示档案</view>
+    <picker mode="selector" range="{{patients}}" range-key="label" value="{{index}}" bindchange="onPick">
+      <view class="picker">{{patients[index].label}}<text class="cell-arrow"></text></view>
+    </picker>
+    <button class="btn block" hover-class="btn-hover" bindtap="doLogin" loading="{{logging}}" disabled="{{logging}}">{{logging ? '登录中…' : '微信一键登录'}}</button>
+    <button class="btn block ghost login-alt" hover-class="btn-hover" bindtap="demoLogin" disabled="{{logging}}">演示登录（跳过微信授权）</button>
+    <view class="note login-note">首次登录将引导实名建档；也可体验已建档患者的历史报告。若「微信一键登录」无响应，请用上方「演示登录」。</view>
+  </view>
+
+  <view class="card">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">一站式服务</view></view>
+    <view class="feature" hover-class="cell-hover" bindtap="needLogin">
+      <view class="icon-box sm teal">✚</view>
+      <view class="grow"><view class="feature-t">套餐预约</view><view class="meta">智能筛选 · 时段名额 · 在线缴费</view></view>
+    </view>
+    <view class="feature" hover-class="cell-hover" bindtap="needLogin">
+      <view class="icon-box sm blue">▤</view>
+      <view class="grow"><view class="feature-t">报告查询</view><view class="meta">版本管理 · 指标明细 · 历史对比</view></view>
+    </view>
+    <view class="feature" hover-class="cell-hover" bindtap="needLogin">
+      <view class="icon-box sm violet">✦</view>
+      <view class="grow"><view class="feature-t">AI 健康助手</view><view class="meta">导检问答 · 报告解读 · 健康咨询</view></view>
+    </view>
+  </view>
+</view>

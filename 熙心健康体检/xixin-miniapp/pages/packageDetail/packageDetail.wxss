@@ -1,0 +1,22 @@
+/* 套餐详情 */
+.detail-hero { padding: 48rpx 36rpx 60rpx; }
+.detail-hero .hero-title { font-size: 42rpx; margin-top: 18rpx; }
+.detail-pill { margin-top: 0; margin-bottom: 4rpx; }
+.detail-price { font-size: 56rpx; font-weight: 700; margin-top: 18rpx; line-height: 1.2; }
+.chip-row { display: flex; flex-wrap: wrap; }
+.extra-row { display: flex; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid #eef2f6; }
+.extra-row:last-child { border-bottom: none; }
+.extra-name { margin-left: 18rpx; font-size: 27rpx; }
+.extra-price { color: #dc2626; font-size: 27rpx; font-weight: 600; }
+.date-scroll { white-space: nowrap; }
+.date-pill { display: inline-block; padding: 16rpx 24rpx; margin-right: 14rpx; border-radius: 16rpx;
+  border: 2rpx solid #e2e8f0; background: #f8fafc; color: #475569; font-size: 25rpx; }
+.date-pill.on { border-color: #0d9488; background: #ccfbf1; color: #0f766e; font-weight: 700; }
+.slot-sec { margin-top: 34rpx; }
+.slot-grid { display: flex; flex-wrap: wrap; gap: 16rpx; }
+.slot { width: 46%; box-sizing: border-box; padding: 18rpx; border-radius: 16rpx;
+  text-align: center; border: 2rpx solid #e2e8f0; background: #f8fafc; }
+.slot-time { font-size: 26rpx; color: #0f172a; font-weight: 600; }
+.slot.on { border-color: #0d9488; background: #ccfbf1; }
+.slot.on .slot-time { color: #0f766e; }
+.slot.off { opacity: .5; background: #f1f5f9; }

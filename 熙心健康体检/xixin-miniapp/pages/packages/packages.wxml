@@ -1,0 +1,62 @@
+<view class="page flush">
+  <view class="hero hero-sm">
+    <view class="hero-deco deco-a"></view>
+    <view class="hero-deco deco-b"></view>
+    <view class="hero-inner">
+      <view class="hero-title">体检套餐</view>
+      <view class="hero-sub">按性别、年龄与预算，找到适合你的方案</view>
+      <view class="hero-pill">共 {{list.length}} 个可选套餐</view>
+    </view>
+  </view>
+
+  <view class="card mt">
+    <view class="sec">
+      <view class="sec-bar"></view>
+      <view class="sec-title">筛选条件</view>
+      <view class="sec-extra">FR-04 / BR-03</view>
+    </view>
+    <view class="filter-grid">
+      <view>
+        <view class="field-label">性别</view>
+        <picker mode="selector" range="{{genders}}" value="{{genderIdx}}" bindchange="onGender">
+          <view class="picker">{{genders[genderIdx]}}<text class="cell-arrow"></text></view>
+        </picker>
+      </view>
+      <view>
+        <view class="field-label">年龄</view>
+        <input class="input" type="number" placeholder="不限" value="{{age}}" bindinput="onAge" />
+      </view>
+      <view>
+        <view class="field-label">最高价</view>
+        <input class="input" type="number" placeholder="不限" value="{{maxPrice}}" bindinput="onPrice" />
+      </view>
+    </view>
+    <button class="btn block" hover-class="btn-hover" bindtap="load" style="margin-top:26rpx">查询套餐</button>
+  </view>
+
+  <view class="list-heading"><text>推荐套餐</text><text class="meta">点击卡片查看详情</text></view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card pkg-card hover" bindtap="openDetail" data-id="{{item.id}}">
+    <view class="row">
+      <view class="icon-box teal">✚</view>
+      <view class="grow">
+        <view class="pkg-name-row">
+          <text class="pkg-name">{{item.name}}</text>
+          <text class="tag">{{item.type}}</text>
+        </view>
+        <view class="meta">适用 {{item.genderLimit}} · {{item.ageRange}} 岁</view>
+      </view>
+      <view class="cell-arrow"></view>
+    </view>
+    <view class="divider"></view>
+    <view class="between">
+      <text class="meta">含 {{item.itemCount}} 项检查</text>
+      <text class="price">¥{{item.price}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty">
+    <view class="empty-icon">✚</view>
+    暂无符合条件的套餐
+  </view>
+</view>

@@ -1,0 +1,46 @@
+<view wx:if="{{report}}" class="page flush">
+  <view class="hero hero-sm">
+    <view class="hero-deco deco-a"></view>
+    <view class="hero-deco deco-c"></view>
+    <view class="hero-inner">
+      <view class="hero-title">报告 #{{report.id}}</view>
+      <view class="hero-sub">发布时间 {{report.publishTime}} · 体检号 {{report.recordId}}</view>
+      <view class="hero-pill">版本 v{{report.version}}</view>
+    </view>
+  </view>
+
+  <view class="card mt">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">总检综述</view></view>
+    <view class="report-text">{{report.summary}}</view>
+    <view class="divider"></view>
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">体检结论</view></view>
+    <view class="report-text">{{report.conclusion}}</view>
+    <view class="divider"></view>
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">健康建议</view></view>
+    <view class="report-text pre">{{report.advice}}</view>
+    <view class="row" style="margin-top:26rpx">
+      <button class="btn sm" hover-class="btn-hover" bindtap="download">下载报告</button>
+      <button class="btn gray sm" hover-class="btn-hover" bindtap="loadCompare">历史指标对比</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">检查结果明细</view><view class="sec-extra">{{report.details.length}} 项</view></view>
+    <view wx:for="{{report.details}}" wx:key="itemId" class="detail-item {{item.flag === '正常' || item.flag === '未录入' ? '' : 'warn'}}">
+      <view class="between">
+        <view><text class="detail-name">{{item.name}}</text> <text class="muted">[{{item.dept}}]</text></view>
+        <text class="tag {{item.flag === '正常' ? 'green' : (item.flag === '未录入' ? 'gray' : 'red')}}">{{item.flag}}</text>
+      </view>
+      <view class="muted" style="margin-top:4rpx">结果：{{item.value}} {{item.unit}} · 参考 {{item.refRange}}</view>
+      <view wx:if="{{item.deptSummary}}" class="muted">科室小结：{{item.deptSummary}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{compare}}" class="card">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">{{compare.itemName}} 历史趋势</view><view class="sec-extra">近 {{compare.series.length}} 次</view></view>
+    <view wx:for="{{compare.series}}" wx:key="examDate" class="between trend-row">
+      <text class="muted">{{item.examDate}}</text><text>{{item.value}} {{compare.unit}}</text>
+      <text class="tag {{item.flag === '正常' ? 'green' : 'red'}}">{{item.flag}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,10 @@
+/* 报告详情 */
+.report-text { font-size: 27rpx; color: #334155; line-height: 1.75; }
+.report-text.pre { white-space: pre-wrap; }
+.detail-item { padding: 20rpx 0; border-bottom: 1rpx solid #eef2f6; }
+.detail-item:last-child { border-bottom: none; }
+.detail-item.warn { margin: 0 -16rpx; padding: 20rpx 16rpx; border-left: 6rpx solid #f59e0b;
+  background: #fffbeb; border-radius: 12rpx; }
+.detail-name { font-weight: 600; color: #0f172a; }
+.trend-row { padding: 16rpx 0; border-bottom: 1rpx solid #eef2f6; }
+.trend-row:last-child { border-bottom: none; }

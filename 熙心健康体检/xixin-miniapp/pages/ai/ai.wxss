@@ -1,0 +1,24 @@
+/* AI 助手 */
+.ai-head { padding-bottom: 22rpx; }
+.segment { display: flex; background: #f1f5f9; border-radius: 16rpx; padding: 6rpx; margin-top: 24rpx; }
+.seg { flex: 1; text-align: center; padding: 14rpx 0; border-radius: 12rpx;
+  font-size: 25rpx; color: #64748b; }
+.seg.on { background: #fff; color: #0f766e; font-weight: 700; box-shadow: 0 2rpx 10rpx rgba(15,23,42,.08); }
+.chat-card { padding: 20rpx; }
+.chat { height: 480rpx; background: #f8fafc; border-radius: 18rpx; padding: 20rpx; box-sizing: border-box; }
+.msg-row { display: flex; align-items: flex-start; gap: 14rpx; margin: 18rpx 0; }
+.msg-row.mine { justify-content: flex-end; }
+.avatar { width: 52rpx; height: 52rpx; border-radius: 50%; flex-shrink: 0; display: flex;
+  align-items: center; justify-content: center; font-size: 26rpx; color: #fff;
+  background: linear-gradient(135deg, #14b8a6, #0d9488); }
+.bubble { max-width: 76%; padding: 18rpx 22rpx; border-radius: 20rpx 20rpx 20rpx 6rpx;
+  background: #fff; color: #1e293b; font-size: 27rpx; line-height: 1.65;
+  white-space: pre-wrap; box-shadow: 0 2rpx 10rpx rgba(15,23,42,.05); }
+.bubble.mine { border-radius: 20rpx 20rpx 6rpx 20rpx; color: #fff;
+  background: linear-gradient(135deg, #0d9488, #14b8a6); box-shadow: none; }
+.chat-input { margin-top: 20rpx; flex-wrap: nowrap; }
+.quick-row { margin-top: 16rpx; gap: 12rpx; }
+.chip-btn { display: inline-flex; align-items: center; justify-content: center; margin: 0;
+  padding: 10rpx 20rpx; font-size: 23rpx; line-height: 1.5; color: #0f766e;
+  background: #f0fdfa; border: 1rpx solid #ccfbf1; border-radius: 99rpx; }
+.chip-btn::after { border: none; }

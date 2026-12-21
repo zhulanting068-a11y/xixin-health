@@ -1,0 +1,53 @@
+<view class="page flush">
+  <view class="hero hero-sm">
+    <view class="hero-deco deco-a"></view>
+    <view class="hero-deco deco-c"></view>
+    <view class="hero-inner">
+      <view class="hero-title">预约支付</view>
+      <view class="hero-sub">安全便捷 · 支持微信支付与到院支付</view>
+      <view class="hero-pill">共 {{list.length}} 笔支付记录</view>
+    </view>
+  </view>
+
+  <!-- 单个待支付单详情 -->
+  <view wx:if="{{current}}" class="card mt pay-card">
+    <view class="between">
+      <view class="sec" style="margin:0"><view class="sec-bar"></view><view class="sec-title">支付详情</view></view>
+      <text class="tag {{current.status === '已支付' ? 'green' : (current.status === '已退款' ? 'gray' : 'amber')}}">{{current.status}}</text>
+    </view>
+    <view class="amount-box">
+      <view class="amount-label">应付金额</view>
+      <text class="price lg">¥{{current.amount}}</text>
+    </view>
+    <view class="pay-id">支付单 {{current.id}} · 预约单 {{current.appointmentId}}</view>
+    <view class="divider"></view>
+    <view class="pay-detail"><text class="muted">体检日期</text><text>{{current.examDate}} {{current.timeSlot}}</text></view>
+    <view class="pay-detail"><text class="muted">支付方式</text><text>{{current.method}}</text></view>
+    <view wx:if="{{current.status === '待支付'}}" class="pay-actions">
+      <button class="btn block" hover-class="btn-hover" bindtap="pay" data-method="微信支付" data-id="{{current.id}}">微信支付</button>
+      <button class="btn ghost block" hover-class="btn-hover" bindtap="pay" data-method="线下支付" data-id="{{current.id}}">到院线下支付</button>
+    </view>
+    <view wx:else class="note pay-note">
+      交易号 {{current.transactionId || '—'}}{{current.refundedAt ? ' · 已于 ' + current.refundedAt + ' 退款' : ''}}
+    </view>
+  </view>
+
+  <!-- 支付记录列表 -->
+  <view class="card {{current ? '' : 'mt'}}">
+    <view class="sec"><view class="sec-bar"></view><view class="sec-title">支付记录</view><view class="sec-extra">{{list.length}} 笔</view></view>
+    <view wx:for="{{list}}" wx:key="id" class="pay-item" bindtap="open" data-id="{{item.id}}">
+      <view class="between">
+        <text class="muted">支付单 {{item.id}} · 预约 {{item.appointmentId}}</text>
+        <text class="tag {{item.status === '已支付' ? 'green' : (item.status === '已退款' ? 'gray' : 'amber')}}">{{item.status}}</text>
+      </view>
+      <view class="between" style="margin-top:10rpx">
+        <text class="muted">{{item.examDate}} {{item.timeSlot}}</text>
+        <text class="price" style="font-size:30rpx">¥{{item.amount}}</text>
+      </view>
+    </view>
+    <view wx:if="{{list.length === 0}}" class="empty">
+      <view class="empty-icon">¥</view>
+      暂无支付记录
+    </view>
+  </view>
+</view>

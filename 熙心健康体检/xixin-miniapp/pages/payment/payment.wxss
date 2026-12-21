@@ -1,0 +1,10 @@
+/* 支付页 */
+.pay-card { padding: 28rpx; }
+.amount-box { padding: 26rpx 0 6rpx; }
+.amount-box .price.lg { display: block; margin-top: 6rpx; }
+.pay-id { text-align: center; color: #94a3b8; font-size: 23rpx; margin-top: 8rpx; }
+.pay-detail { display: flex; align-items: center; justify-content: space-between; padding: 14rpx 0; }
+.pay-actions { display: flex; flex-direction: column; gap: 18rpx; margin-top: 26rpx; }
+.pay-note { margin-top: 20rpx; text-align: center; }
+.pay-item { padding: 20rpx 0; border-bottom: 1rpx solid #eef2f6; }
+.pay-item:last-child { border-bottom: none; }

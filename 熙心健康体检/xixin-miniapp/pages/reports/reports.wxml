@@ -1,0 +1,36 @@
+<view class="page flush">
+  <view class="hero hero-sm">
+    <view class="hero-deco deco-a"></view>
+    <view class="hero-deco deco-b"></view>
+    <view class="hero-inner">
+      <view class="hero-title">体检报告</view>
+      <view class="hero-sub">已发布报告、结论综述与健康建议</view>
+      <view class="hero-pill">共 {{list.length}} 份已发布报告</view>
+    </view>
+  </view>
+
+  <view class="list-heading list-heading-mt"><text>已发布报告</text><text class="meta">点击查看明细</text></view>
+
+  <view wx:for="{{list}}" wx:key="id" class="card report-card hover" bindtap="openDetail" data-id="{{item.id}}">
+    <view class="row">
+      <view class="icon-box blue">▤</view>
+      <view class="grow">
+        <view class="between">
+          <text class="report-name">报告 #{{item.id}}</text>
+          <text class="tag green">v{{item.version}}</text>
+        </view>
+        <view class="meta">体检日期 {{item.examDate}} · 体检号 {{item.recordId}}</view>
+      </view>
+    </view>
+    <view class="report-conclusion">{{item.conclusion}}</view>
+    <view class="between report-foot">
+      <text class="meta">查看完整报告</text>
+      <view class="cell-arrow"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty">
+    <view class="empty-icon">▤</view>
+    暂无已发布报告
+  </view>
+</view>

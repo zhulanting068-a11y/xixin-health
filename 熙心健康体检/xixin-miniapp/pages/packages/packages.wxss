@@ -1,0 +1,12 @@
+/* 套餐列表 */
+.hero-sm { padding: 44rpx 36rpx 48rpx; }
+.hero-sm .hero-title { font-size: 40rpx; }
+.filter-grid { display: flex; gap: 16rpx; }
+.filter-grid > view { flex: 1; min-width: 0; }
+.filter-grid .picker, .filter-grid .input { font-size: 25rpx; padding: 16rpx 14rpx; }
+.list-heading { display: flex; align-items: baseline; justify-content: space-between;
+  margin: 12rpx 30rpx 18rpx; font-size: 30rpx; font-weight: 700; color: #0f172a; }
+.pkg-card { padding: 24rpx 26rpx; }
+.pkg-name-row { display: flex; align-items: center; gap: 12rpx; flex-wrap: wrap; }
+.pkg-name { font-size: 30rpx; font-weight: 700; color: #0f172a; }
+.pkg-card .divider { margin: 20rpx 0 14rpx; }

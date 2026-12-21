@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>熙心健康体检 · 患者端</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="phone-shell">
+  <!-- 登录页 -->
+  <div id="loginView">
+    <div class="banner" style="border-radius:0;padding:42px 20px 34px">
+      <div style="font-size:28px;font-weight:700">熙心健康体检</div>
+      <div style="opacity:.9;margin-top:6px">小程序同款体验 · 预约 / 报告 / AI 导检</div>
+    </div>
+    <div class="card" style="margin:16px">
+      <h3>微信授权登录</h3>
+      <p class="muted" style="margin-bottom:14px">演示环境模拟 wx.login → code → openid → 查/建用户三步，选择演示患者即可体验完整业务闭环。</p>
+      <div class="field">
+        <label>演示患者（对应 openid）</label>
+        <select id="loginPatient">
+          <option value="2026001">2026001 张伟体检（含 1 名授权家属）</option>
+          <option value="2026002" selected>2026002 李芳体检（含 3 份历史报告）</option>
+          <option value="2026003">2026003 王娜体检</option>
+          <option value="2026005">2026005 陈静体检</option>
+          <option value="2026007">2026007 黄艳体检</option>
+        </select>
+      </div>
+      <button class="btn" style="width:100%;padding:12px" onclick="doLogin()">微信一键登录</button>
+      <p class="muted" style="margin-top:12px">也可访问 <a href="/doctor.html">东软体检报告管理系统 · 医生</a> · <a href="/admin.html">系统管理（同一系统）</a></p>
+    </div>
+  </div>
+
+  <!-- 主界面 -->
+  <div id="mainView" style="display:none">
+    <div class="phone-header">
+      <div class="between">
+        <div><h1>熙心健康体检</h1><div class="sub" id="headerSub"></div></div>
+        <button class="btn sm" style="background:rgba(255,255,255,.2)" onclick="logout()">退出</button>
+      </div>
+    </div>
+    <div class="phone-body" id="pageBody"></div>
+    <div class="tabbar" id="tabbar">
+      <button data-tab="home" class="active"><span class="ic">⌂</span>首页</button>
+      <button data-tab="packages"><span class="ic">▤</span>套餐</button>
+      <button data-tab="appointments"><span class="ic">◷</span>预约</button>
+      <button data-tab="reports"><span class="ic">▣</span>报告</button>
+      <button data-tab="ai"><span class="ic">✦</span>AI助手</button>
+      <button data-tab="mine"><span class="ic">☺</span>我的</button>
+    </div>
+  </div>
+</div>
+<script src="/js/api.js"></script>
+<script src="/js/patient.js"></script>
+</body>
+</html>

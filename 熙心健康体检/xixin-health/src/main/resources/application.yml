@@ -1,0 +1,34 @@
+server:
+  port: 8091
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: xixin-health
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+# 业务参数（与需求规格说明书 BR-01 一致：每个日期 4 个时段，每时段 5 人）
+xixin:
+  slot-capacity: 5
+  slot-times:
+    - 上午 08:00-09:00
+    - 上午 09:00-10:00
+    - 下午 13:30-14:30
+    - 下午 14:30-15:30
+  ai:
+    # 未配置密钥时自动降级为本地规则引擎，离线可演示
+    api-key: ${DEEPSEEK_API_KEY:}
+    base-url: https://api.deepseek.com/v1
+    model: deepseek-chat
+
+logging:
+  level:
+    com.neusoft.xixin: info
+    root: info
